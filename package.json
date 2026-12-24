@@ -1,0 +1,14 @@
+{
+  "name": "xclusive-beauty-palace-and-spa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website and appointment booking for Xclusive Beauty Palace & Spa",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

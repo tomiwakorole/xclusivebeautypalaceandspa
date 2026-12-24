@@ -1,0 +1,32 @@
+{
+  "_readme": "Business details for Xclusive Beauty Palace and Spa. Edit phone, whatsapp, address, mapsUrl, hours and social links here. Service prices and durations live in services.json.",
+  "name": "Xclusive Beauty Palace and Spa",
+  "shortName": "Xclusive",
+  "address": {
+    "line1": "Onireke Adigbe",
+    "line2": "Beside Double Crown Event Center, Abeokuta, Ogun State",
+    "full": "Onireke Adigbe, beside Double Crown Event Center, Abeokuta, Ogun State"
+  },
+  "phone": "+2348128531743",
+  "phoneDisplay": "0812 853 1743",
+  "whatsapp": "2348128531743",
+  "email": "",
+  "instagram": "",
+  "tiktok": "",
+  "facebook": "",
+  "mapsQuery": "Onireke Adigbe, beside Double Crown Event Center, Abeokuta, Ogun State",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Onireke%20Adigbe%2C%20beside%20Double%20Crown%20Event%20Center%2C%20Abeokuta%2C%20Ogun%20State",
+  "hours": {
+    "monday": { "open": "09:00", "close": "19:00" },
+    "tuesday": { "open": "09:00", "close": "19:00" },
+    "wednesday": { "open": "09:00", "close": "19:00" },
+    "thursday": { "open": "09:00", "close": "19:00" },
+    "friday": { "open": "09:00", "close": "19:00" },
+    "saturday": { "open": "09:00", "close": "19:00" },
+    "sunday": null
+  },
+  "slotMinutes": 30,
+  "leadMinutes": 60,
+  "capacity": 2,
+  "bookingWindowDays": 90
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book an appointment | Xclusive Beauty Palace and Spa</title>
+    <meta name="description" content="Choose a service, pick a date from our calendar and reserve a time that suits you at Xclusive Beauty Palace and Spa in Abeokuta.">
+    <meta name="theme-color" content="#0e0d0c">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>html,body{background:#000}</style>
+    <link rel="stylesheet" href="/styles.css?v=7">
+  </head>
+  <body>
+    <div data-site-header></div>
+
+    <main id="main">
+      <section class="page-head" style="padding-block: 40px 28px;">
+        <div class="wrap">
+          <p class="breadcrumb"><a href="/">Home</a> / Book</p>
+          <h1 style="font-size: clamp(36px, 6vw, 52px);">Book your appointment.</h1>
+          <p class="lede" style="margin-top: 10px;">Pick a service, choose a date and time, then send the booking to us on WhatsApp. It takes about a minute.</p>
+        </div>
+      </section>
+
+      <div class="wrap booking-layout" id="booking-app" hidden>
+        <div class="booking-main">
+          <ol class="steps" aria-label="Booking progress">
+            <li class="step active" data-step-indicator="1"><span class="step-num">1</span>Service</li>
+            <li class="step-sep" aria-hidden="true"></li>
+            <li class="step" data-step-indicator="2"><span class="step-num">2</span>Date &amp; time</li>
+            <li class="step-sep" aria-hidden="true"></li>
+            <li class="step" data-step-indicator="3"><span class="step-num">3</span>Your details</li>
+            <li class="step-sep" aria-hidden="true"></li>
+            <li class="step" data-step-indicator="4"><span class="step-num">4</span>Review</li>
+          </ol>
+
+          <section class="panel active" data-panel="1" aria-labelledby="step1-title">
+            <h2 id="step1-title">What would you like to book?</h2>
+            <p>Choose one service for now. If you want two treatments, book the first and mention the second in the notes.</p>
+            <form class="service-picker" data-service-form>
+              <p class="muted">Loading services…</p>
+            </form>
+            <div class="booking-nav">
+              <button class="btn btn-primary" type="button" data-next="2" disabled data-continue-service>Continue to date &amp; time</button>
+            </div>
+          </section>
+
+          <section class="panel" data-panel="2" aria-labelledby="step2-title" hidden>
+            <h2 id="step2-title">When should we expect you?</h2>
+            <p>Closed days and past dates are greyed out. Times already taken today or fully booked are unavailable.</p>
+
+            <div class="calendar-wrap">
+              <div class="calendar-head">
+                <h3 data-month-label>—</h3>
+                <div class="cal-nav">
+                  <button class="cal-btn" type="button" data-cal-prev aria-label="Previous month">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                  </button>
+                  <button class="cal-btn" type="button" data-cal-next aria-label="Next month">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="calendar-grid" data-calendar aria-live="polite"></div>
+              <div class="calendar-legend">
+                <span><i class="legend-swatch selected"></i>Chosen</span>
+                <span><i class="legend-swatch"></i>Open</span>
+                <span><i class="legend-swatch closed"></i>Closed</span>
+              </div>
+            </div>
+
+            <div class="time-section" data-time-section>
+              <h3>Available times</h3>
+              <p class="hint" data-time-hint>Choose a date above to see the day’s slots.</p>
+              <div class="time-grid" data-times></div>
+            </div>
+
+            <div class="booking-nav">
+              <button class="btn btn-outline" type="button" data-back="1">Back</button>
+              <button class="btn btn-primary" type="button" data-next="3" disabled data-continue-datetime>Continue to your details</button>
+            </div>
+          </section>
+
+          <section class="panel" data-panel="3" aria-labelledby="step3-title" hidden>
+            <h2 id="step3-title">Last step: your details.</h2>
+            <p>Tell us who the appointment is for. We will review the booking before you send it to us on WhatsApp.</p>
+
+            <form data-details-form novalidate>
+              <div class="form-grid">
+                <div class="field span-2" data-field="name">
+                  <label for="bk-name">Full name</label>
+                  <input id="bk-name" name="name" autocomplete="name" required minlength="2" placeholder="e.g. Tomiwa Adeyemi">
+                  <span class="error" data-error-for="name"></span>
+                </div>
+                <div class="field span-2" data-field="phone">
+                  <label for="bk-phone">Phone number</label>
+                  <input id="bk-phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" placeholder="0812 853 1743">
+                  <span class="error" data-error-for="phone"></span>
+                </div>
+                <div class="field span-2">
+                  <label for="bk-notes">Anything we should know? <span class="opt">Optional</span></label>
+                  <textarea id="bk-notes" name="notes" rows="3" maxlength="800" placeholder="Allergies, a reference photo, or a second treatment you would like to add."></textarea>
+                </div>
+              </div>
+              <p class="form-error" data-form-error hidden></p>
+              <div class="booking-nav">
+                <button class="btn btn-outline" type="button" data-back="2">Back</button>
+                <button class="btn btn-primary" type="submit" data-submit>Review booking</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel" data-panel="4" aria-labelledby="step4-title" hidden>
+            <h2 id="step4-title">Check your booking.</h2>
+            <p>Make sure everything is right. When you confirm, WhatsApp opens with these details already written, ready for you to send.</p>
+
+            <div class="review-card" data-review></div>
+            <div class="booking-nav">
+              <button class="btn btn-outline" type="button" data-back="3">Edit details</button>
+              <a class="btn btn-whatsapp" href="#" data-confirm-whatsapp target="_blank" rel="noopener">Confirm on WhatsApp</a>
+            </div>
+            <p class="summary-note" style="margin-top: 16px;">
+              This opens WhatsApp with your service, date, time, name and phone pre-filled. Press send there and our team will reply to confirm your slot.
+            </p>
+          </section>
+        </div>
+
+        <aside class="booking-summary" aria-label="Your booking">
+          <h3>Your booking</h3>
+          <dl data-summary>
+            <div class="summary-empty">Nothing chosen yet. Start with a service.</div>
+          </dl>
+          <p class="summary-note">Prices are confirmed at consultation before any treatment begins.</p>
+        </aside>
+      </div>
+    </main>
+
+    <div data-site-footer></div>
+    <script src="/site.js"></script>
+    <script src="/book.js"></script>
+  </body>
+</html>
