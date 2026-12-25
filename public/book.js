@@ -108,7 +108,7 @@
             `<div class="summary-row"><dt>${k}</dt><dd${v === "Not chosen" ? ' class="muted"' : ""}>${escapeHtml(v)}</dd></div>`,
         )
         .join("") +
-      `<div class="summary-total"><span>From</span><strong>${escapeHtml(state.service.priceNote ? state.service.priceNote + " " : "")}${naira(
+      `<div class="summary-total"><span>${escapeHtml(state.service.priceNote || "Price")}</span><strong>${naira(
         state.service.price,
       )}</strong></div>`;
   }
@@ -324,7 +324,7 @@
             `<div class="summary-row"><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`,
         )
         .join("") +
-      `<div class="summary-total"><span>From</span><strong>${escapeHtml(state.service.priceNote ? state.service.priceNote + " " : "")}${naira(
+      `<div class="summary-total"><span>${escapeHtml(state.service.priceNote || "Price")}</span><strong>${naira(
         state.service.price,
       )}</strong></div>`;
     confirmWhatsapp.href = `https://wa.me/${state.config.whatsapp}?text=${encodeURIComponent(bookingMessage())}`;

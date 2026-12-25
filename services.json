@@ -1,5 +1,5 @@
 {
-  "_comment": "PLACEHOLDER PRICES: Edit the price and priceNote values in the services array below. Prices are in naira and are starting placeholders for the owner to confirm. Durations are in minutes. Photos live in public/images.",
+  "_comment": "Confirmed prices in naira. priceNote \"From\" marks a starting price; an empty priceNote is a fixed price. Durations are in minutes. Photos live in public/images.",
   "services": [
     {
       "id": "wig-sales-styling",
@@ -7,7 +7,7 @@
       "short": "Shop ready-to-wear wigs, or bring your unit in for washing, revamping, restyling and a proper fit.",
       "description": "Choose from the wig collection in store, or bring your own unit for a full wash, condition, revamp and restyle. We finish with a secure, comfortable fit.",
       "duration": 90,
-      "price": 20000,
+      "price": 30000,
       "priceNote": "From",
       "image": "/images/wig.png",
       "alt": "Six styled wigs in wavy and straight textures on mannequin busts"
@@ -18,7 +18,7 @@
       "short": "Soft glam, bridal or event makeup, matched to your skin and the occasion.",
       "description": "A skin-prep and makeup session built around your features, outfit and the light you will be photographed in. Soft glam, bridal and full event looks are available.",
       "duration": 60,
-      "price": 25000,
+      "price": 10000,
       "priceNote": "From",
       "image": "/images/makeup.png",
       "alt": "Full glam makeup with sculpted brows, glitter liner and glossy lip"
@@ -29,8 +29,8 @@
       "short": "Feather-stroke brows mapped to your face, with a follow-up touch-up.",
       "description": "Brows measured and mapped to your bone structure, then drawn in fine hair strokes with a numbing step throughout. Includes a touch-up session after healing.",
       "duration": 120,
-      "price": 85000,
-      "priceNote": "From",
+      "price": 45000,
+      "priceNote": "",
       "image": "/images/microblading.png",
       "alt": "Freshly microbladed, shaped brows"
     },
@@ -40,8 +40,8 @@
       "short": "Classic, hybrid or volume sets applied lash by lash.",
       "description": "A full set applied one lash at a time, chosen to suit your eye shape. Classic for a clean line, hybrid or volume for more depth. Refills every two to three weeks.",
       "duration": 90,
-      "price": 25000,
-      "priceNote": "From",
+      "price": 15000,
+      "priceNote": "",
       "image": "/images/lashes.jpg",
       "alt": "Volume lash extensions seen up close in a hand mirror"
     },
@@ -51,8 +51,8 @@
       "short": "Cleanse, exfoliate, extract and hydrate for your skin type.",
       "description": "A skin read first, then cleansing, gentle exfoliation, extractions where needed, a mask and a facial massage. Choose calming, brightening or deep-clean.",
       "duration": 60,
-      "price": 30000,
-      "priceNote": "From",
+      "price": 20000,
+      "priceNote": "",
       "image": "/images/facial.png",
       "alt": "Six steps of a facial treatment, from sheet mask and LED light to dermaplaning and clay mask"
     },
@@ -62,8 +62,8 @@
       "short": "A brighter smile in one session, with a shade check before you start.",
       "description": "A shade assessment, gum protection and a full whitening cycle. You leave with a before-and-after shade record and aftercare guidance for the first 48 hours.",
       "duration": 60,
-      "price": 45000,
-      "priceNote": "From",
+      "price": 40000,
+      "priceNote": "",
       "image": "/images/teeth-whitening.png",
       "alt": "Before and after of a teeth whitening session with braces"
     },
@@ -73,8 +73,8 @@
       "short": "A private heat session to loosen tension and reset your skin.",
       "description": "A private sauna session with towels, water and a cool-down space. Come alone or book two slots side by side. Best paired with a facial afterwards.",
       "duration": 45,
-      "price": 15000,
-      "priceNote": "From",
+      "price": 40000,
+      "priceNote": "",
       "image": "/images/body-sauna.png",
       "alt": "Soapy lather worked into the skin during a body treatment"
     },
@@ -84,7 +84,7 @@
       "short": "Smooth, long-lasting hair removal for legs, underarms, bikini and full body.",
       "description": "Warm wax and clean technique for legs, underarms, bikini, arms or a full-body session. We talk through the areas and aftercare before we begin.",
       "duration": 60,
-      "price": 18000,
+      "price": 10000,
       "priceNote": "From",
       "image": "/images/body-waxing.png",
       "alt": "Before and after of an underarm wax"
@@ -95,7 +95,7 @@
       "short": "A quick, sterile removal for skin tags and small blemishes, with aftercare advice.",
       "description": "A consultation to check the area, followed by a sterile removal using single-use tools. We finish with aftercare guidance to help the skin settle.",
       "duration": 30,
-      "price": 15000,
+      "price": 20000,
       "priceNote": "From",
       "image": "/images/skin-tag-removal.png",
       "alt": "Before and after of skin tag removal on the cheeks and nose"
@@ -106,8 +106,8 @@
       "short": "Fine-line brows, freckles or small designs that fade naturally over time.",
       "description": "A consultation to choose placement, shape and pigment, then a fine-line semi-permanent application. Designed to soften gradually over time.",
       "duration": 90,
-      "price": 35000,
-      "priceNote": "From",
+      "price": 25000,
+      "priceNote": "",
       "image": "/images/semi-permanent-tattoo.png",
       "alt": "Fine-line rose and face profile tattoo on the upper arm"
     },
@@ -117,8 +117,8 @@
       "short": "A soft, natural tint that defines the lips and evens out colour for months.",
       "description": "A lip colour consultation, shape mapping and a soft pigment application that defines the lip line and evens tone. Includes aftercare guidance.",
       "duration": 120,
-      "price": 65000,
-      "priceNote": "From",
+      "price": 45000,
+      "priceNote": "",
       "image": "/images/lip-blush.png",
       "alt": "Close-up of glossy berry lip blush"
     },
@@ -128,7 +128,7 @@
       "short": "Gel, acrylic or natural nail care, shaped the way you like.",
       "description": "A focused nail appointment: prep, shaping, gel colour or a full acrylic set, with nail art on request. Bring a reference or choose from the colour wall.",
       "duration": 60,
-      "price": 12000,
+      "price": 5000,
       "priceNote": "From",
       "image": "/images/gallery-nails.png",
       "alt": "Extra-long stiletto nails with a 3D flower, gold glitter and a tortoiseshell charm"
@@ -139,8 +139,8 @@
       "short": "A full hand and foot reset: soak, shape, cuticle care, massage and polish.",
       "description": "Warm soak, precise shaping, cuticle care and a long hand-and-foot massage, finished with gel or classic polish. The quietest ninety minutes in your week.",
       "duration": 90,
-      "price": 18000,
-      "priceNote": "From",
+      "price": 12000,
+      "priceNote": "",
       "image": "/images/nails.png",
       "alt": "Feet soaking in a citrus bath with sliced lemon and orange"
     },
@@ -150,8 +150,8 @@
       "short": "A consultation, fitting and adjustment visits for fashion braces.",
       "description": "A consultation to assess your bite and discuss fashion braces, followed by fitting and adjustment visits. The booking covers the consultation.",
       "duration": 45,
-      "price": 20000,
-      "priceNote": "From",
+      "price": 50000,
+      "priceNote": "",
       "image": "/images/braces.jpg",
       "alt": "Close-up of metal braces banded in pink"
     },

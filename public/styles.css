@@ -1517,8 +1517,9 @@ p {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 28px;
-  padding-bottom: 18px;
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0 0 18px;
   border-bottom: 1px solid var(--line);
   overflow-x: auto;
 }
@@ -1532,6 +1533,7 @@ p {
   text-transform: uppercase;
   color: var(--muted);
   white-space: nowrap;
+  padding-block: 2px;
 }
 
 .step .step-num {
@@ -1547,12 +1549,17 @@ p {
 
 .step.active {
   color: var(--ink);
+  font-weight: 600;
 }
 
 .step.active .step-num {
   background: var(--gold);
   border-color: var(--gold);
   color: var(--black);
+}
+
+.step.done {
+  color: var(--accent-deep);
 }
 
 .step.done .step-num {
@@ -2444,6 +2451,93 @@ p {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.wa-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  overflow-y: auto;
+}
+
+.wa-sheet-card {
+  position: relative;
+  width: min(400px, 100%);
+  padding: 28px 24px 22px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  text-align: center;
+}
+
+.wa-sheet-card .eyebrow {
+  margin: 0 0 8px;
+}
+
+.wa-sheet-card h3 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.wa-sheet-copy {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.wa-sheet-actions {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.wa-sheet-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.wa-sheet-foot strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.wa-sheet-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.wa-sheet-close:hover {
+  color: var(--ink);
+}
+
+.wa-sheet-close .icon {
+  width: 18px;
+  height: 18px;
 }
 
 /* ---------- Responsive ---------- */

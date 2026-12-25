@@ -119,12 +119,11 @@ function footer() {
         </div>
         <div class="footer-col">
           <h4>Hours</h4>
-          <p data-hours>Mon–Sat, 9am–7pm<br>Sunday closed</p>
+          <p data-hours>Mon–Sat, 9am–7pm<br>Sunday by appointment</p>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© <span data-year></span> Xclusive Beauty Palace and Spa. All rights reserved.</span>
-        <span>Photography via Pixabay. <a href="/admin">Staff sign in</a></span>
       </div>
     </div>
   </footer>`;
@@ -177,7 +176,8 @@ function applyConfig(config) {
   const hoursEl = document.querySelector("[data-hours]");
   if (hoursEl) {
     const days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
-    const openDays = days.filter((d) => config.hours[d]);
+    const apptDays = config.byAppointment || [];
+    const openDays = days.filter((d) => config.hours[d] && !apptDays.includes(d));
     const closedDays = days.filter((d) => !config.hours[d]);
     const first = config.hours[openDays[0]];
     const fmt = (t) => {
@@ -190,14 +190,25 @@ function applyConfig(config) {
       openDays.length > 1
         ? `${label(openDays[0])}–${label(openDays[openDays.length - 1])}`
         : label(openDays[0]);
-    hoursEl.innerHTML = `${range}, ${fmt(first.open)}–${fmt(first.close)}${
-      closedDays.length ? `<br>${closedDays.map((d) => d[0].toUpperCase() + d.slice(1)).join(", ")} closed` : ""
-    }`;
+    const apptText = apptDays.length
+      ? apptDays.map((d) => `${d[0].toUpperCase() + d.slice(1)} by appointment`).join("<br>")
+      : "";
+    const closedText = closedDays.length
+      ? `${closedDays.map((d) => d[0].toUpperCase() + d.slice(1)).join(", ")} closed`
+      : "";
+    hoursEl.innerHTML = [
+      `${range}, ${fmt(first.open)}–${fmt(first.close)}`,
+      apptText,
+      closedText,
+    ]
+      .filter(Boolean)
+      .join("<br>");
   }
   const inlineHours = document.querySelector("[data-hours-inline]");
   if (inlineHours) {
     const days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
-    const openDays = days.filter((d) => config.hours[d]);
+    const apptDays = config.byAppointment || [];
+    const openDays = days.filter((d) => config.hours[d] && !apptDays.includes(d));
     const closedDays = days.filter((d) => !config.hours[d]);
     const first = config.hours[openDays[0]];
     const fmt = (t) => {
@@ -209,9 +220,14 @@ function applyConfig(config) {
       openDays.length > 1
         ? `${label(openDays[0])}–${label(openDays[openDays.length - 1])}`
         : label(openDays[0]);
-    inlineHours.textContent = `${range}, ${fmt(first.open)}–${fmt(first.close)}${
-      closedDays.length ? ` · ${closedDays.map((d) => d[0].toUpperCase() + d.slice(1)).join(", ")} closed` : ""
-    }`;
+    const parts = [`${range}, ${fmt(first.open)}–${fmt(first.close)}`];
+    if (apptDays.length) {
+      parts.push(`${apptDays.map((d) => d[0].toUpperCase() + d.slice(1)).join(", ")} by appointment`);
+    }
+    if (closedDays.length) {
+      parts.push(`${closedDays.map((d) => d[0].toUpperCase() + d.slice(1)).join(", ")} closed`);
+    }
+    inlineHours.textContent = parts.join(" · ");
   }
   document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = new Date().getFullYear();
@@ -238,6 +254,136 @@ function mount() {
 
   loadConfig().then(applyConfig);
 }
+
+function inPreviewFrame() {
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
+}
+
+function whatsappParts(url) {
+  try {
+    const u = new URL(url);
+    return {
+      number: u.pathname.replace(/^\/+/, "").split("/")[0] || "",
+      text: u.searchParams.get("text") || "",
+    };
+  } catch {
+    return { number: "", text: "" };
+  }
+}
+
+function openWhatsAppSheet(url) {
+  const existing = document.querySelector("[data-wa-sheet]");
+  if (existing) existing.remove();
+
+  const { number, text } = whatsappParts(url);
+  const cfg = window.XBP_CONFIG || {};
+  const display = cfg.phoneDisplay || (number ? `+${number}` : "our number");
+  const appHref = `whatsapp://send?phone=${encodeURIComponent(number)}${text ? `&text=${encodeURIComponent(text)}` : ""}`;
+
+  const wrap = document.createElement("div");
+  wrap.className = "wa-sheet";
+  wrap.setAttribute("data-wa-sheet", "");
+  wrap.innerHTML = `
+    <div class="wa-sheet-card" role="dialog" aria-modal="true" aria-labelledby="wa-sheet-title">
+      <button class="wa-sheet-close" type="button" aria-label="Close">${ICONS.close}</button>
+      <p class="eyebrow">WhatsApp</p>
+      <h3 id="wa-sheet-title">Message us on WhatsApp</h3>
+      <p class="wa-sheet-copy">The preview blocked the new tab. Tap below and your chat will open with the message ready.</p>
+      <div class="wa-sheet-actions">
+        <a class="btn btn-whatsapp" href="${url}" target="_blank" rel="noopener">Open WhatsApp chat</a>
+        <a class="btn btn-outline" href="${appHref}">Open in WhatsApp app</a>
+      </div>
+      <div class="wa-sheet-foot">
+        <span>Or message <strong>${display}</strong></span>
+        <button class="btn btn-quiet" type="button" data-wa-copy="number">Copy number</button>
+        <button class="btn btn-quiet" type="button" data-wa-copy="link">Copy chat link</button>
+      </div>
+    </div>`;
+
+  const onKey = (e) => {
+    if (e.key === "Escape") close();
+  };
+  function close() {
+    wrap.remove();
+    document.removeEventListener("keydown", onKey);
+  }
+
+  wrap.addEventListener("click", (e) => {
+    if (e.target === wrap) close();
+  });
+  wrap.querySelector(".wa-sheet-close").addEventListener("click", close);
+  document.addEventListener("keydown", onKey);
+
+  wrap.querySelectorAll("[data-wa-copy]").forEach((copyBtn) => {
+    copyBtn.addEventListener("click", async () => {
+      const value =
+        copyBtn.dataset.waCopy === "link"
+          ? url
+          : cfg.phoneDisplay || (number ? `+${number}` : "");
+      if (!value) return;
+      const label = copyBtn.textContent;
+      let done = false;
+      try {
+        await navigator.clipboard.writeText(value);
+        done = true;
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = value;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        done = document.execCommand("copy");
+        ta.remove();
+      }
+      if (done) {
+        copyBtn.textContent = "Copied";
+        setTimeout(() => {
+          copyBtn.textContent = label;
+        }, 2000);
+      }
+    });
+  });
+
+  document.body.appendChild(wrap);
+  wrap.querySelector(".wa-sheet-close").focus();
+}
+
+document.addEventListener(
+  "click",
+  (event) => {
+    if (!inPreviewFrame()) return;
+    const link = event.target.closest("a");
+    if (!link || link.closest("[data-wa-sheet]")) return;
+    if (!/wa\.me|api\.whatsapp\.com/.test(link.href)) return;
+    // WhatsApp refuses to load in a frame (X-Frame-Options: DENY), so open
+    // a real tab. If the preview blocks popups, show direct-open buttons.
+    event.preventDefault();
+    event.stopPropagation();
+    let opened = null;
+    try {
+      opened = window.open(link.href, "_blank");
+      if (opened) opened.opener = null;
+    } catch {
+      opened = null;
+    }
+    if (!opened) {
+      try {
+        window.top.location.href = link.href;
+        return;
+      } catch {
+        // Cross-origin top navigation is blocked; fall through to the sheet.
+      }
+    }
+    if (!opened) openWhatsAppSheet(link.href);
+  },
+  true,
+);
 
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", mount);

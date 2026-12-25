@@ -208,6 +208,7 @@ function publicConfig() {
     tiktok: config.tiktok,
     facebook: config.facebook,
     hours: config.hours,
+    byAppointment: config.byAppointment || [],
     slotMinutes: config.slotMinutes,
     capacity: config.capacity,
     bookingWindowDays: config.bookingWindowDays,

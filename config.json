@@ -1,5 +1,5 @@
 {
-  "_readme": "Business details for Xclusive Beauty Palace and Spa. Edit phone, whatsapp, address, mapsUrl, hours and social links here. Service prices and durations live in services.json.",
+  "_readme": "Business details for Xclusive Beauty Palace and Spa. Edit phone, whatsapp, address, mapsUrl, hours and social links here. Service prices and durations live in services.json. Days listed in byAppointment take bookings but are shown as 'by appointment' rather than regular opening hours.",
   "name": "Xclusive Beauty Palace and Spa",
   "shortName": "Xclusive",
   "address": {
@@ -23,8 +23,9 @@
     "thursday": { "open": "09:00", "close": "19:00" },
     "friday": { "open": "09:00", "close": "19:00" },
     "saturday": { "open": "09:00", "close": "19:00" },
-    "sunday": null
+    "sunday": { "open": "09:00", "close": "19:00" }
   },
+  "byAppointment": ["sunday"],
   "slotMinutes": 30,
   "leadMinutes": 60,
   "capacity": 2,
