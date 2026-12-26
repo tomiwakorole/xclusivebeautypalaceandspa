@@ -12,5 +12,3 @@ export default async function handler(req, res) {
     res.end(JSON.stringify({ error: "Something went wrong on our side. Please try again." }));
   }
 }
-
-export const config = { runtime: "nodejs" };
