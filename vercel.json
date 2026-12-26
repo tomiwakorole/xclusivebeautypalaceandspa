@@ -9,6 +9,6 @@
     { "source": "/admin", "destination": "/admin.html" }
   ],
   "functions": {
-    "api/[...path].js": { "maxDuration": 10, "includeFiles": "{config.json,services.json}" }
+    "api/**/*.js": { "maxDuration": 10, "includeFiles": "{config.json,services.json}" }
   }
 }
