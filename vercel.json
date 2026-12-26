@@ -5,8 +5,7 @@
     { "source": "/book", "destination": "/book.html" },
     { "source": "/services", "destination": "/services.html" },
     { "source": "/about", "destination": "/about.html" },
-    { "source": "/contact", "destination": "/contact.html" },
-    { "source": "/admin", "destination": "/admin.html" }
+    { "source": "/contact", "destination": "/contact.html" }
   ],
   "functions": {
     "api/**/*.js": { "maxDuration": 10, "includeFiles": "{config.json,services.json}" }

@@ -11,8 +11,6 @@
   const detailsForm = document.querySelector("[data-details-form]");
   const formError = document.querySelector("[data-form-error]");
   const submitBtn = document.querySelector("[data-submit]");
-  const reviewEl = document.querySelector("[data-review]");
-  const confirmWhatsapp = document.querySelector("[data-confirm-whatsapp]");
 
   const state = {
     services: [],
@@ -86,7 +84,6 @@
       el.classList.toggle("active", n === step);
       el.classList.toggle("done", n < step);
     });
-    if (step === 4) renderReview();
     document.querySelector(".steps").scrollIntoView({ block: "start", behavior: "smooth" });
   }
 
@@ -185,7 +182,7 @@
       ]
         .filter(Boolean)
         .join(" ");
-      const label = `${prettyDate(iso)}${isClosed ? ", closed" : noSlots && !isPast ? ", fully booked" : ""}`;
+      const label = `${prettyDate(iso)}${isClosed ? ", closed" : noSlots && !isPast ? ", no times left today" : ""}`;
       html += `<button class="${classes}" type="button" data-date="${iso}" ${
         disabled ? "disabled" : ""
       } aria-label="${label}" ${state.date === iso ? 'aria-pressed="true"' : 'aria-pressed="false"'} aria-disabled="${disabled}">${day}${
@@ -221,7 +218,7 @@
       }
       const open = data.slots.filter((s) => s.available);
       if (!open.length) {
-        timeHint.textContent = "Every slot on this day is taken. Please choose another date.";
+        timeHint.textContent = "No times are left on this day. Please choose another date.";
         return;
       }
       timeHint.textContent = `${open.length} slot${open.length === 1 ? "" : "s"} open on ${prettyDate(date)}. All times are West Africa Time.`;
@@ -287,7 +284,16 @@
       phone: String(data.phone || "").trim(),
       notes: String(data.notes || "").trim(),
     };
-    show(4);
+    const url = `https://wa.me/${state.config.whatsapp}?text=${encodeURIComponent(bookingMessage())}`;
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    formError.hidden = true;
   });
 
   function bookingMessage() {
@@ -305,29 +311,6 @@
     ]
       .filter((line, index, lines) => line !== "" || (index > 0 && lines[index - 1] !== ""))
       .join("\n");
-  }
-
-  function renderReview() {
-    const rows = [
-      ["Service", state.service.name],
-      ["Duration", `${state.service.duration} minutes`],
-      ["Date", prettyDate(state.date)],
-      ["Time", `${prettyTime(state.time)} WAT`],
-      ["Name", state.details.name],
-      ["Phone", state.details.phone],
-      ...(state.details.notes ? [["Notes", state.details.notes]] : []),
-    ];
-    reviewEl.innerHTML =
-      rows
-        .map(
-          ([k, v]) =>
-            `<div class="summary-row"><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`,
-        )
-        .join("") +
-      `<div class="summary-total"><span>${escapeHtml(state.service.priceNote || "Price")}</span><strong>${naira(
-        state.service.price,
-      )}</strong></div>`;
-    confirmWhatsapp.href = `https://wa.me/${state.config.whatsapp}?text=${encodeURIComponent(bookingMessage())}`;
   }
 
   document.querySelectorAll("[data-next]").forEach((btn) => {

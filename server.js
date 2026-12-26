@@ -1,5 +1,5 @@
 // Local server (preview / Tensor hosting). On Vercel, static files are served by the
-// platform and api/[...path].js handles /api/*.
+// platform and the functions in api/ handle /api/*.
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";

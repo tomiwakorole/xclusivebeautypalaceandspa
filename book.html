@@ -32,8 +32,6 @@
             <li class="step" data-step-indicator="2"><span class="step-num">2</span>Date &amp; time</li>
             <li class="step-sep" aria-hidden="true"></li>
             <li class="step" data-step-indicator="3"><span class="step-num">3</span>Your details</li>
-            <li class="step-sep" aria-hidden="true"></li>
-            <li class="step" data-step-indicator="4"><span class="step-num">4</span>Review</li>
           </ol>
 
           <section class="panel active" data-panel="1" aria-labelledby="step1-title">
@@ -49,7 +47,7 @@
 
           <section class="panel" data-panel="2" aria-labelledby="step2-title" hidden>
             <h2 id="step2-title">When should we expect you?</h2>
-            <p>Sundays are by appointment. Past dates are greyed out, and times already taken today or fully booked are unavailable.</p>
+            <p>Sundays are by appointment. Past dates and times that have already passed are greyed out.</p>
 
             <div class="calendar-wrap">
               <div class="calendar-head">
@@ -85,7 +83,7 @@
 
           <section class="panel" data-panel="3" aria-labelledby="step3-title" hidden>
             <h2 id="step3-title">Last step: your details.</h2>
-            <p>Tell us who the appointment is for. We will review the booking before you send it to us on WhatsApp.</p>
+            <p>Tell us who the appointment is for. Sending below opens WhatsApp with your booking written out, ready for you to press send.</p>
 
             <form data-details-form novalidate>
               <div class="form-grid">
@@ -107,23 +105,9 @@
               <p class="form-error" data-form-error hidden></p>
               <div class="booking-nav">
                 <button class="btn btn-outline" type="button" data-back="2">Back</button>
-                <button class="btn btn-primary" type="submit" data-submit>Review booking</button>
+                <button class="btn btn-whatsapp" type="submit" data-submit>Send booking on WhatsApp</button>
               </div>
             </form>
-          </section>
-
-          <section class="panel" data-panel="4" aria-labelledby="step4-title" hidden>
-            <h2 id="step4-title">Check your booking.</h2>
-            <p>Make sure everything is right. When you confirm, WhatsApp opens with these details already written, ready for you to send.</p>
-
-            <div class="review-card" data-review></div>
-            <div class="booking-nav">
-              <button class="btn btn-outline" type="button" data-back="3">Edit details</button>
-              <a class="btn btn-whatsapp" href="#" data-confirm-whatsapp target="_blank" rel="noopener">Confirm on WhatsApp</a>
-            </div>
-            <p class="summary-note" style="margin-top: 16px;">
-              This opens WhatsApp with your service, date, time, name and phone pre-filled. Press send there and our team will reply to confirm your slot.
-            </p>
           </section>
         </div>
 
@@ -139,6 +123,6 @@
 
     <div data-site-footer></div>
     <script src="/site.js?v=9"></script>
-    <script src="/book.js?v=3"></script>
+    <script src="/book.js?v=4"></script>
   </body>
 </html>
